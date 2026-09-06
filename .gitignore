@@ -361,3 +361,31 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Backups left by Visual Studio project upgrades
+*.bak
+
+# .slnx solution state (VS 2026)
+*.slnx.docstates
+
+# Graphics debugger captures
+*.rdc
+*.wpix
+*.nvreport
+*.nsight-*
+
+# Compiled shader bytecode
+*.cso
+
+# Crash dumps
+*.dmp
+*.mdmp
+
+# Windows shell artifacts
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Local Claude Code state
+.claude/settings.local.json
