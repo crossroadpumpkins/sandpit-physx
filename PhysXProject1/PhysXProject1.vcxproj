@@ -168,7 +168,7 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="InputMap.h" />
     <ClInclude Include="Options.h" />
-    <ClInclude Include="PhysXProject1.h" />
+    <ClInclude Include="Project.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="SandWorld.h" />
@@ -178,7 +178,7 @@
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="InputMap.cpp" />
     <ClCompile Include="Options.cpp" />
-    <ClCompile Include="PhysXProject1.cpp" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="SandWorld.cpp" />
   </ItemGroup>

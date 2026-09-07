@@ -3,7 +3,7 @@
 
 #include <d3dcompiler.h>
 #include <dxgi.h>
-#include <dxgi1_3.h>    // IDXGISwapChain2, the waitable frame-latency object
+#include <dxgi1_3.h> // Testing whether It makes sense to move to dxgil_5.h, better be cautious (-P.K.)
 #include <vector>
 #include <algorithm>
 #include <cmath>
@@ -217,7 +217,7 @@ bool Renderer::Init(HWND hwnd)
 #if defined(_DEBUG)
     if (FAILED(hr))
     {
-        // The debug layer is not installed everywhere; I will retry without it. (P.K.)
+        // The debug layer is not installed everywhere; I will retry without it. (P.K.) - Worked perfectly!
         deviceFlags &= ~D3D11_CREATE_DEVICE_DEBUG;
         hr = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr,
                                deviceFlags, wanted, ARRAYSIZE(wanted),
