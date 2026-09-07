@@ -4,7 +4,7 @@ An interactive sand pit for Windows: a few thousand rigid grains in a walled tra
 that you can orbit around, scoop up with the mouse, and throw back down.
 
 >[!NOTE]
->Images and GIFs to come soon.
+>Images and GIFs coming soon.
 
 Every grain is a real rigid body simulated by
 [NVIDIA PhysX](https://github.com/NVIDIA-Omniverse/PhysX) and drawn by a small
