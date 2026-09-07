@@ -389,3 +389,7 @@ desktop.ini
 
 # Local Claude Code state
 .claude/settings.local.json
+
+# Local PhysX location - copy PhysXProject1/PhysX.props.example to
+# PhysXProject1/PhysX.props and point it at your own checkout.
+PhysX.props

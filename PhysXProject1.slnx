@@ -1,7 +1,6 @@
 <Solution>
   <Configurations>
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
   <Project Path="PhysXProject1/PhysXProject1.vcxproj" Id="eb1201ff-0f07-4bca-95df-c22d10702f31" />
 </Solution>

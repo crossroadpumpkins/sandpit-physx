@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Where PhysX lives is a per-machine setting, so it is not committed.
+
+  Copy this file to PhysX.props in the same folder and edit the paths below.
+  PhysX.props is git-ignored, so your local path stays on your machine.
+
+  If you would rather not keep a file around, set a PHYSX_ROOT environment
+  variable instead and delete your copy - the project falls back to it.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- The 'physx' folder inside your PhysX checkout: the one that contains
+         include\ and bin\. -->
+    <PhysXRoot>C:\path\to\PhysX\physx</PhysXRoot>
+
+    <!-- Which PhysX build to link against: debug, checked, profile or release.
+         It has to be one you actually built, from the win.x86_64.vc143.md
+         preset - the .md presets use the release CRT, which is what this
+         project compiles against. 'release' is the fastest; 'checked' keeps
+         PhysX's own asserts and validation on at a noticeable cost. -->
+    <PhysXConfig>release</PhysXConfig>
+  </PropertyGroup>
+</Project>

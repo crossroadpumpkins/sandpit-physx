@@ -45,20 +45,53 @@ instead of flowing like marbles.
 
 ## Building
 
-Requires Visual Studio 2022 (v143, C++20) and a local build of PhysX. The project 
-expects the `checked` x64 configuration built against the release CRT (`/MD`);
-point `PhysXRoot` in `PhysXProject1.vcxproj` at your PhysX checkout:
+Requires Visual Studio 2022 (v143, C++20) and a local build of
+[PhysX](https://github.com/NVIDIA-Omniverse/PhysX).
+
+**1. Build PhysX.** Clone it, then from its `physx` folder run
+`generate_projects.bat` and pick a `vc17win64` preset, which produces the
+`win.x86_64.vc143.md` binaries this project links against. Build the `release`
+configuration of the generated solution (`checked` also works and keeps PhysX's
+asserts on, at a noticeable cost in speed).
+
+**2. Point this project at it.** Copy `PhysXProject1/PhysX.props.example` to
+`PhysXProject1/PhysX.props` and edit it:
 
 ```xml
 <PhysXRoot>C:\path\to\PhysX\physx</PhysXRoot>
+<PhysXConfig>release</PhysXConfig>
 ```
 
-Then open `PhysXProject1.slnx` and build `Release|x64`. A post-build step copies
-the PhysX DLLs next to the executable.
+`PhysX.props` is git-ignored, so your local path is never committed. If you would
+rather not keep a file around, set a `PHYSX_ROOT` environment variable instead and
+skip this step. Get either wrong and the build stops with a message saying so,
+rather than a wall of linker errors.
 
->[!NOTE] 
+**3. Build.** Open `PhysXProject1.slnx` and build `Release|x64`, or from a shell:
+
+```
+msbuild PhysXProject1\PhysXProject1.vcxproj -p:Configuration=Release -p:Platform=x64 -m
+```
+
+The executable lands in `PhysXProject1\x64\Release\`, and a post-build step
+copies the PhysX DLLs next to it. Running it elsewhere needs those DLLs in the
+same folder plus the
+[Visual C++ 2015-2022 x64 redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+
+>[!NOTE]
 >If you have Visual Studio 2026 (v18), having Visual Studio 2022's Toolset is sufficient.
 
 ## License
 
-MIT — see [LICENSE.txt](LICENSE.txt).
+MIT — see [LICENSE.txt](LICENSE.txt). This covers the code in this repository.
+
+### Third-party
+
+This project links against [NVIDIA PhysX](https://github.com/NVIDIA-Omniverse/PhysX),
+which is licensed under the BSD 3-Clause License, Copyright (c) 2008-2025 NVIDIA
+Corporation. Binary distributions of this project include the PhysX runtime DLLs
+(`PhysX_64.dll`, `PhysXCommon_64.dll`, `PhysXFoundation_64.dll`,
+`PhysXCooking_64.dll` and `PVDRuntime_64.dll`); the BSD 3-Clause terms require
+NVIDIA's copyright notice and disclaimer to accompany them, so include
+[PhysX's LICENSE.md](https://github.com/NVIDIA-Omniverse/PhysX/blob/main/LICENSE.md)
+alongside any build you hand out.
